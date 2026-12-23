@@ -39,6 +39,12 @@ pub fn package(p: &str)
             ex("sudo", &["pacman", "-S", "--needed", p]);
         }
 
+        Distro::Omarchy => 
+        {
+            ex("sudo", &["pacman", "-S", "--needed", p]);
+
+        }
+
         Distro::Debian =>
         {
             ex("sudo", &["apt", "install", p]);
@@ -95,6 +101,11 @@ pub fn main()
         Distro::Arch =>
         {
             ex("sudo", &["pacman", "-Syu"]);
+        }
+
+        Distro::Omarchy =>
+        {
+            ex("omarchy", &["update"]);
         }
 
         Distro::Debian =>

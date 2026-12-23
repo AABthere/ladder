@@ -67,7 +67,9 @@ fn get_distro() -> Distro
 fn distro_from_id(id: &str) -> Distro
 {
     match id.trim().trim_matches('"').trim_matches('\'') {
-        "arch" | "manjaro" | "omarchy" => Distro::Arch,
+        "arch" | "manjaro" => Distro::Arch,
+
+        "omarchy" => Distro::Omarchy,
 
         "debian" | "ubuntu" | "linuxmint" => Distro::Debian,
 

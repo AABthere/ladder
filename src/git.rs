@@ -1,0 +1,80 @@
+use crossterm::{
+    cursor::MoveTo,
+    event::{self, Event, KeyCode},
+    terminal::{enable_raw_mode, disable_raw_mode, Clear, ClearType},
+    execute,
+};
+
+use std::process::Command;
+
+use std::io;
+
+const RED: &str = "\x1b[31m";
+const GREEN: &str = "\x1b[32m";
+const CYAN: &str = "\x1b[36m";
+// const YELLOW: &str = "\x1b[33m";
+// const MAGENTA: &str = "\x1b[35m";
+// const BOLD: &str = "\x1b[1m";
+const RESET: &str = "\x1b[0m";
+
+fn key_writer(k: &str , f: &str , k2: &str , f2: &str)
+{
+    println!("\t{CYAN}[{k}]{RESET} {GREEN}[{f}]{RESET}\t{CYAN}[{k2}]{RESET} {GREEN}[{f2}]{RESET}")
+}
+
+fn menu()
+{
+    println!("using ladder git is easy!");
+    println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}");
+
+    key_writer("a", "add" , "c" , "commit");
+    key_writer("p", "pull" , "P" , "push");
+    key_writer("R", "restore", "t", "tag");
+    key_writer("s", "status" , "h" , "history");
+    key_writer("b", "branches" , "n" , "new branch");
+    key_writer("S", "switch" , "f" , "fetch");
+    key_writer("r", "remotes" , "d" , "differences");
+    key_writer("i", "init" , "x" , "clone");
+    println!("\t{CYAN}[q]{RESET} {RED}[quit]{RESET}");
+}
+
+pub fn pull()
+{
+    match Command::new("git").arg("pull").status() {
+        Ok(s) => {println!("{GREEN}pulled whit exit code : {RESET}{s}")}
+        Err(e) => {println!("{RED}pulling failed whit status code : {RESET}{e}")}
+    }
+}
+
+fn listen()
+{
+    loop {
+        let event = event::read().unwrap();
+
+        if let Event::Key(key) = event {
+            match key.code {
+                KeyCode::Char('p') => pull(),
+                KeyCode::Char('P') => println!("\r\nPush"),
+                KeyCode::Char('c') => println!("\r\nCommit"),
+                KeyCode::Char('q') => break,
+                _ => {}
+            }
+        }
+    }
+}
+
+pub fn main() 
+{
+    // Clear terminal
+    execute!(
+        io::stdout(),
+        Clear(ClearType::All),
+        MoveTo(0 , 0),
+    ).unwrap();
+
+    menu();
+
+    enable_raw_mode().unwrap();
+    listen();
+    disable_raw_mode().unwrap();
+}

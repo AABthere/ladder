@@ -2,6 +2,7 @@ use std::{env, sync::LazyLock};
 mod distro;
 mod help;
 mod update;
+mod git;
 
 pub enum Distro {
     Arch,
@@ -13,6 +14,7 @@ pub enum Distro {
     Gentoo,
     Nix,
     Slackware,
+    Omarchy,
     Unknown,
 }
 
@@ -33,7 +35,8 @@ fn main()
     else {
         match args[0].as_str() {
         "help" => {help::main();}
-        "update" => {
+        "update" => 
+        {
             if args.len() == 1
             {
                 update::main()
@@ -46,6 +49,7 @@ fn main()
                 }
             }
         }
+        "git" => {git::main()}
         _ => {help::invalid();}
     }
     }
