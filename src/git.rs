@@ -52,7 +52,30 @@ pub fn pull()
         {
             println!("\r\n{GREEN}pulled whit exit code : {RESET}{s}");
         }
-        Err(e) => {println!("{RED}pulling failed whit status code : {RESET}{e}")}
+        Err(e) => 
+        {
+            println!("{RED}pulling failed whit status code : {RESET}{e}")
+        }
+    }
+}
+
+pub fn push()
+{
+    disable_raw_mode().unwrap();
+
+    let res = Command::new("git").arg("push").status();
+
+    enable_raw_mode().unwrap();
+
+    match res {
+        Ok(s) =>
+        {
+            println!("\r\n{GREEN}pushed whit exit code : {RESET}{s}");
+        }
+        Err(e) =>
+        {
+            println!("{RED}pulling failed whit status code : {RESET}{e}")
+        }
     }
 }
 
@@ -64,7 +87,7 @@ fn listen()
         if let Event::Key(key) = event {
             match key.code {
                 KeyCode::Char('p') => pull(),
-                KeyCode::Char('P') => println!("\r\nPush"),
+                KeyCode::Char('P') => push(),
                 KeyCode::Char('c') => println!("\r\nCommit"),
                 KeyCode::Char('q') => break,
                 _ => {}
