@@ -81,14 +81,14 @@ pub fn push()
 
 pub fn commit()
 {
+    disable_raw_mode().unwrap();
     let mut msg: String = String::new();
 
     println!("{CYAN}enter message for commit : {RESET}");
     io::stdin().read_line(&mut msg).unwrap();
 
-    disable_raw_mode().unwrap();
 
-    let res = Command::new("git").args(["commit" , "{msg}"]).status();
+    let res = Command::new("git").arg("commit").arg("-m").arg(msg.trim()).status();
 
     enable_raw_mode().unwrap();
 
