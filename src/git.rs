@@ -79,6 +79,31 @@ pub fn push()
     }
 }
 
+pub fn commit()
+{
+    let mut msg: String = String::new();
+
+    println!("{CYAN}enter message for commit : {RESET}");
+    io::stdin().read_line(&mut msg).unwrap();
+
+    disable_raw_mode().unwrap();
+
+    let res = Command::new("git").args(["commit" , "{msg}"]).status();
+
+    enable_raw_mode().unwrap();
+
+    match res {
+        Ok(s) =>
+        {
+            println!("\r\n{GREEN}pushed whit exit code : {RESET}{s}");
+        }
+        Err(e) =>
+        {
+            println!("{RED}pulling failed whit status code : {RESET}{e}")
+        }
+    }
+}
+
 fn listen()
 {
     loop {
@@ -88,7 +113,7 @@ fn listen()
             match key.code {
                 KeyCode::Char('p') => pull(),
                 KeyCode::Char('P') => push(),
-                KeyCode::Char('c') => println!("\r\nCommit"),
+                KeyCode::Char('c') => commit(),
                 KeyCode::Char('q') => break,
                 _ => {}
             }
