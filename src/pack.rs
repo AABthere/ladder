@@ -1,3 +1,4 @@
+
 use crate::{DISTRO, Distro};
 use std::process::Command;
 
@@ -19,7 +20,7 @@ fn ex(pr: &str, args: &[&str])
             }
             else
             {
-                println!("{BOLD}{RED}failed to update{RESET} :\n {status}");
+                println!("{BOLD}{RED}command failed{RESET} :\n {status}");
             }
         }
 
@@ -30,7 +31,8 @@ fn ex(pr: &str, args: &[&str])
     }
 }
 
-pub fn package(p: &str)
+
+pub fn install(p: &str)
 {
     match *DISTRO
     {
@@ -39,10 +41,9 @@ pub fn package(p: &str)
             ex("sudo", &["pacman", "-S", "--needed", p]);
         }
 
-        Distro::Omarchy => 
+        Distro::Omarchy =>
         {
             ex("sudo", &["pacman", "-S", "--needed", p]);
-
         }
 
         Distro::Debian =>
@@ -83,7 +84,7 @@ pub fn package(p: &str)
 
         Distro::Slackware =>
         {
-            println!("{BOLD}{RED}Slackware requires a package source or package manager.{RESET}");
+            println!("{BOLD}{RED}Slackware package installation is not implemented yet.{RESET}");
             println!("Package requested: {p}");
         }
 
@@ -94,9 +95,72 @@ pub fn package(p: &str)
     }
 }
 
-pub fn main()
+pub fn update_package(p: &str)
 {
-    match *DISTRO 
+    match *DISTRO
+    {
+        Distro::Arch =>
+        {
+            ex("sudo", &["pacman", "-S", "--needed", p]);
+        }
+
+        Distro::Omarchy =>
+        {
+            ex("sudo", &["pacman", "-S", "--needed", p]);
+        }
+
+        Distro::Debian =>
+        {
+            ex("sudo", &["apt", "update"]);
+            ex("sudo", &["apt", "install", "--only-upgrade", p]);
+        }
+
+        Distro::Fedora =>
+        {
+            ex("sudo", &["dnf", "upgrade", "--refresh", p]);
+        }
+
+        Distro::SUSE =>
+        {
+            ex("sudo", &["zypper", "update", p]);
+        }
+
+        Distro::Alpine =>
+        {
+            ex("sudo", &["apk", "update"]);
+            ex("sudo", &["apk", "upgrade", p]);
+        }
+
+        Distro::Void =>
+        {
+            ex("sudo", &["xbps-install", "-S", "-u", p]);
+        }
+
+        Distro::Gentoo =>
+        {
+            ex("sudo", &["emerge", "--update", p]);
+        }
+
+        Distro::Nix =>
+        {
+            println!("{RED}{BOLD}Package-specific updates require Nix profile or configuration handling.{RESET}");
+        }
+
+        Distro::Slackware =>
+        {
+            println!("{RED}{BOLD}Package-specific updates are not implemented yet.{RESET}");
+        }
+
+        Distro::Unknown =>
+        {
+            println!("{RED}{BOLD}unsupported Linux distribution!{RESET}");
+        }
+    }
+}
+
+pub fn update()
+{
+    match *DISTRO
     {
         Distro::Arch =>
         {

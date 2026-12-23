@@ -1,51 +1,46 @@
 # Ladder
 
-**A collection of useful tools for Linux, built to make everyday tasks easier.**
+**Your Linux tasks, made easier.**
 
-Ladder is a Rust-based command-line utility designed to simplify common Linux operations through a unified interface.
+Ladder is a Rust-powered command-line utility designed to make common Linux tasks easier through a unified interface.
 
-Instead of remembering multiple commands and their arguments, Ladder aims to provide simple shortcuts for everyday tasks — from package management to Git operations.
-
-> Work in progress — Ladder is actively being developed.
+Instead of remembering different commands for different package managers, Ladder provides a simple way to install packages, update your system, and perform Git operations.
 
 ## Features
 
-- **Linux distribution detection** — identifies the current distribution using `/etc/os-release`.
-- **Package management** — provides distribution-aware update operations.
-- **Git shortcuts** — an interactive interface for common Git operations.
-- **Rust-powered** — built with Rust for speed and reliability.
+- **Automatic Linux distribution detection** using `/etc/os-release`.
+- **Package management** across multiple Linux distribution families.
+- **System updates** through the appropriate package manager.
+- **Interactive Git interface** with keyboard shortcuts.
+- **Colored terminal output** for a clearer experience.
 
-## Supported distributions
+## Supported Linux Distributions
 
-Ladder currently recognizes these distributions and families:
+Ladder currently recognizes the following distributions:
 
-- Arch Linux
-- Debian
-- Fedora
-- openSUSE
-- Alpine Linux
-- Void Linux
-- Gentoo
-- NixOS
-- Slackware
-- Omarchy
+| Distribution | Package Manager |
+|---|---|
+| Arch Linux | pacman |
+| Omarchy | pacman / Omarchy updater |
+| Debian | APT |
+| Fedora | DNF |
+| openSUSE / SUSE | Zypper |
+| Alpine Linux | APK |
+| Void Linux | XBPS |
+| Gentoo | Portage |
+| NixOS | Nix |
+| Slackware | Slackpkg |
 
-Unknown distributions can fall back to manual selection.
+Some distributions have limited functionality. Nix and Slackware package installation currently display guidance instead of executing an installation.
 
-## Getting started
+Ladder can also recognize certain distributions based on their distribution family through `ID_LIKE`.
 
-### Requirements
-
-- Rust and Cargo
-- Git (for Git features)
-- A supported Linux distribution
-
-### Build from source
+## Getting Started
 
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/dadmehrnaseri/ladder.git
 cd ladder
 ```
 
@@ -55,66 +50,110 @@ Build the project:
 cargo build --release
 ```
 
-Run Ladder:
+Run the compiled application:
 
 ```bash
-cargo run
+./target/release/ladder
 ```
 
 ## Commands
 
-### General
+### Help
 
-| Command | Description |
-|---|---|
-| `help` | Display available commands |
-| `update` | Update system packages |
-| `update <package>` | Update a specified package |
+Display available commands and usage information.
+
+```bash
+ladder help
+```
+
+### Install
+
+Install one or more packages.
+
+```bash
+ladder install firefox
+```
+
+You can install multiple packages in one command:
+
+```bash
+ladder install firefox vlc git
+```
+
+### Update
+
+Update your entire system using its corresponding package manager.
+
+```bash
+ladder update
+```
 
 ### Git
 
-Launch the interactive Git interface:
+Open Ladder's interactive Git interface.
 
 ```bash
-cargo run -- git
+ladder git
 ```
+
+## Interactive Git Interface
+
+Ladder includes a keyboard-driven interface for common Git operations.
 
 | Key | Action |
 |---|---|
-| `a` | Stage all changes |
+| `a` | Add |
 | `c` | Commit |
 | `p` | Pull |
 | `P` | Push |
-| `R` | Restore a file |
-| `t` | Create a tag |
-| `s` | Show status |
-| `h` | Show commit history |
-| `b` | List branches |
-| `n` | Create a branch |
-| `S` | Switch branches |
+| `R` | Restore |
+| `t` | Tag |
+| `s` | Status |
+| `h` | History |
+| `b` | Branches |
+| `n` | New branch |
+| `S` | Switch branch |
 | `f` | Fetch |
-| `r` | Show remotes |
-| `d` | Show differences |
+| `r` | Remotes |
+| `d` | Differences |
 | `i` | Initialize repository |
 | `x` | Clone repository |
 | `q` | Quit |
 
-## Built with
+Some operations, such as committing, restoring, creating branches, and cloning, ask for additional input.
+
+**Note:** Restore can discard uncommitted changes to the selected path. Use it carefully.
+
+## Requirements
+
+- Linux
+- Rust and Cargo (for building from source)
+- Git (for Git operations)
+- Appropriate package manager for your distribution
+- `sudo` access where required
+
+## Built With
 
 - [Rust](https://www.rust-lang.org/)
 - [Crossterm](https://crates.io/crates/crossterm)
-- Git
 
-## Project status
+## Project Structure
 
-Ladder is currently under development. Features, commands, and supported distributions may change as the project evolves.
+```text
+Ladder/
+├── src/
+│   ├── main.rs
+│   ├── distro.rs
+│   ├── help.rs
+│   ├── pack.rs
+│   └── git.rs
+└── Cargo.toml
+```
 
-## Philosophy
+## License
 
-Tools should make complicated tasks easier, not add another layer of complexity.
-
-Ladder is built around that idea: practical tools, a straightforward interface, and a focus on making Linux more convenient.
+Add your project's chosen license here.
 
 ---
 
-**Ladder** — Make your way easier.
+**Ladder — Make your way easier.**

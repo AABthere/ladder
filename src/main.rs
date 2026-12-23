@@ -1,7 +1,7 @@
 use std::{env, sync::LazyLock};
 mod distro;
 mod help;
-mod update;
+mod pack;
 mod git;
 
 pub enum Distro {
@@ -39,13 +39,27 @@ fn main()
         {
             if args.len() == 1
             {
-                update::main()
+                pack::update()
             }
             else
             {
                 for ar in args.iter().skip(1)
                 {
-                    update::package(&ar);
+                    pack::update_package(&ar);
+                }
+            }
+        }
+        "install" =>
+        {
+            if args.len() == 1
+            {
+                help::invalid();
+            }
+            else 
+            {
+                for ar in args.iter().skip(1)
+                {
+                    pack::install(&ar);
                 }
             }
         }
