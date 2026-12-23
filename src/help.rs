@@ -12,7 +12,8 @@ pub fn main()
     println!("\twelcome to Ladder");
     println!("{BOLD}{CYAN}Commands{RESET}");
     println!("\thelp\tDisplay help");
-    println!("\tupdate\tUpdate system");
+    println!("\tupdate\tUpdate package\tyou can leave package empty for updating system");
+    println!("\tgit\tlazy git commands")
 }
 
 pub fn invalid()
@@ -20,5 +21,6 @@ pub fn invalid()
     println!("{BOLD}{RED}Invalid input{RESET}\n");
     println!("{BOLD}{CYAN}Commands{RESET}");
     println!("\thelp\tDisplay help");
-    println!("\tupdate\tUpdate system");
+    println!("\tupdate\tupdate package\tyou can leave package empty for updating system");
+    println!("\tgit\tlazy git commands")
 }
