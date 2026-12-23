@@ -74,7 +74,7 @@ pub fn push()
         }
         Err(e) =>
         {
-            println!("{RED}pulling failed whit status code : {RESET}{e}")
+            println!("{RED}pushing failed whit status code : {RESET}{e}")
         }
     }
 }
@@ -95,11 +95,31 @@ pub fn commit()
     match res {
         Ok(s) =>
         {
-            println!("\r\n{GREEN}pushed whit exit code : {RESET}{s}");
+            println!("\r\n{GREEN}commited whit exit code : {RESET}{s}");
         }
         Err(e) =>
         {
-            println!("{RED}pulling failed whit status code : {RESET}{e}")
+            println!("{RED}commiting failed whit status code : {RESET}{e}")
+        }
+    }
+}
+
+pub fn add()
+{
+    disable_raw_mode().unwrap();
+
+    let res = Command::new("git").arg("add").arg(".").status();
+
+    enable_raw_mode().unwrap();
+
+    match res {
+        Ok(s) =>
+        {
+            println!("\r\n{GREEN}added whit exit code : {RESET}{s}");
+        }
+        Err(e) =>
+        {
+            println!("{RED}adding failed whit status code : {RESET}{e}")
         }
     }
 }
@@ -114,6 +134,7 @@ fn listen()
                 KeyCode::Char('p') => pull(),
                 KeyCode::Char('P') => push(),
                 KeyCode::Char('c') => commit(),
+                KeyCode::Char('a') => add(),
                 KeyCode::Char('q') => break,
                 _ => {}
             }
