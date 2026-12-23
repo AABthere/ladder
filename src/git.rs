@@ -41,7 +41,11 @@ fn menu()
 pub fn pull()
 {
     match Command::new("git").arg("pull").status() {
-        Ok(s) => {println!("{GREEN}pulled whit exit code : {RESET}{s}")}
+        Ok(s) => 
+        {
+            MoveTo(0 ,0);
+            println!("{GREEN}pulled whit exit code : {RESET}{s}");
+        }
         Err(e) => {println!("{RED}pulling failed whit status code : {RESET}{e}")}
     }
 }
