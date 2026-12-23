@@ -36,15 +36,21 @@ fn menu()
     key_writer("r", "remotes" , "d" , "differences");
     key_writer("i", "init" , "x" , "clone");
     println!("\t{CYAN}[q]{RESET} {RED}[quit]{RESET}");
+    println!("\n");
 }
 
 pub fn pull()
 {
-    match Command::new("git").arg("pull").status() {
+    disable_raw_mode().unwrap();
+
+    let res = Command::new("git").arg("pull").status();
+
+    enable_raw_mode().unwrap();
+
+    match res {
         Ok(s) => 
         {
-            MoveTo(0 ,0);
-            println!("{GREEN}pulled whit exit code : {RESET}{s}");
+            println!("\r\n{GREEN}pulled whit exit code : {RESET}{s}");
         }
         Err(e) => {println!("{RED}pulling failed whit status code : {RESET}{e}")}
     }
