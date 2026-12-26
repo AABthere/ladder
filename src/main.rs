@@ -3,6 +3,7 @@ mod distro;
 mod help;
 mod pack;
 mod git;
+mod new;
 
 pub enum Distro {
     Arch,
@@ -64,6 +65,18 @@ fn main()
             }
         }
         "git" => {git::main()}
+        "new" =>
+        {
+            if args.len() == 1 {help::invalid();}
+            else if args.len() == 2
+            {
+                match args[1].as_str() {
+                    "folder" => {new::folder();}
+                    _ => {help::invalid();}
+                }    
+            }
+            else {help::invalid();}
+        }
         _ => {help::invalid();}
     }
     }
