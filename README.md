@@ -150,10 +150,6 @@ Ladder/
 └── Cargo.toml
 ```
 
-## License
-
-Add your project's chosen license here.
-
 ---
 
 **Ladder — Make your way easier.**
