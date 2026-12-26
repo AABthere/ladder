@@ -1,12 +1,12 @@
-use crossterm::{
-    cursor::MoveTo,
-    event::{self, Event, KeyCode},
-    terminal::{enable_raw_mode, disable_raw_mode, Clear, ClearType},
-    execute,
-};
-
 use std::process::Command;
 use std::io;
+
+#[derive(PartialEq)]
+pub enum Stat
+{
+    Failed,
+    Successed
+}
 
 const RED: &str = "\x1b[31m";
 const GREEN: &str = "\x1b[32m";
@@ -18,7 +18,7 @@ fn key_writer(k: &str, f: &str, k2: &str, f2: &str)
     println!("\t{CYAN}[{k}]{RESET} {GREEN}[{f}]{RESET}\t{CYAN}[{k2}]{RESET} {GREEN}[{f2}]{RESET}")
 }
 
-fn menu()
+pub fn menu()
 {
     println!("using ladder git is easy!");
     println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}");
@@ -35,14 +35,11 @@ fn menu()
     println!("\n");
 }
 
-// Runs a Git command.
-fn run_git(args: &[&str], action: &str)
+// runs a git command
+fn run_git(args: &[&str], action: &str) -> Stat
 {
-    disable_raw_mode().unwrap();
 
     let res = Command::new("git").args(args).status();
-
-    enable_raw_mode().unwrap();
 
     match res {
         Ok(s) =>
@@ -50,60 +47,59 @@ fn run_git(args: &[&str], action: &str)
             if s.success()
             {
                 println!("\r\n{GREEN}{action} completed successfully!{RESET}");
+                Stat::Successed
             }
             else
             {
                 println!("\r\n{RED}{action} failed with exit status: {RESET}{s}");
+                Stat::Failed
             }
         }
         Err(e) =>
         {
             println!("\r\n{RED}{action} failed: {RESET}{e}");
+            Stat::Failed
         }
     }
 }
 
-// Gets text from the user.
 fn get_input(message: &str) -> String
 {
-    disable_raw_mode().unwrap();
 
     let mut input = String::new();
 
     println!("{CYAN}{message}{RESET}");
     io::stdin().read_line(&mut input).unwrap();
 
-    enable_raw_mode().unwrap();
-
     input.trim().to_string()
 }
 
-pub fn pull()
+pub fn pull() -> Stat
 {
-    run_git(&["pull"], "Pull");
+    run_git(&["pull"], "Pull")
 }
 
-pub fn push()
+pub fn push() -> Stat
 {
-    run_git(&["push"], "Push");
+    run_git(&["push"], "Push")
 }
 
-pub fn commit()
+pub fn commit() -> Stat
 {
     let msg = get_input("enter message for commit:");
 
     if msg.is_empty()
     {
         println!("{RED}commit message cannot be empty!{RESET}");
-        return;
+        return Stat::Failed;
     }
 
-    run_git(&["commit", "-m", &msg], "Commit");
+    run_git(&["commit", "-m", &msg], "Commit")
 }
 
-pub fn add()
+pub fn add() -> Stat
 {
-    run_git(&["add", "."], "Add");
+    run_git(&["add", "."], "Add")
 }
 
 pub fn restore()
@@ -119,22 +115,22 @@ pub fn restore()
     run_git(&["restore", "--", &path], "Restore");
 }
 
-pub fn tag()
+pub fn tag() -> Stat
 {
     let name = get_input("enter tag name:");
 
     if name.is_empty()
     {
         println!("{RED}tag name cannot be empty!{RESET}");
-        return;
+        return Stat::Failed;
     }
 
-    run_git(&["tag", &name], "Tag");
+    run_git(&["tag", &name], "Tag")
 }
 
-pub fn status()
+pub fn status() -> Stat
 {
-    run_git(&["status"], "Status");
+    run_git(&["status"], "Status")
 }
 
 pub fn history()
@@ -206,50 +202,52 @@ pub fn clone()
     run_git(&["clone", &url], "Clone");
 }
 
-fn listen()
-{
-    loop
-    {
-        let event = event::read().unwrap();
+// fn listen()
+// {
+//     loop
+//     {
+//         let event = event::read().unwrap();
 
-        if let Event::Key(key) = event
+//         if let Event::Key(key) = event
+//         {
+//             match key.code
+//             {
+//                 KeyCode::Char('a') => add(),
+//                 KeyCode::Char('c') => commit(),
+//                 KeyCode::Char('p') => pull(),
+//                 KeyCode::Char('P') => push(),
+//                 KeyCode::Char('R') => restore(),
+//                 KeyCode::Char('t') => tag(),
+//                 KeyCode::Char('s') => status(),
+//                 KeyCode::Char('h') => history(),
+//                 KeyCode::Char('b') => branches(),
+//                 KeyCode::Char('n') => new_branch(),
+//                 KeyCode::Char('S') => switch(),
+//                 KeyCode::Char('f') => fetch(),
+//                 KeyCode::Char('r') => remotes(),
+//                 KeyCode::Char('d') => differences(),
+//                 KeyCode::Char('i') => init(),
+//                 KeyCode::Char('x') => clone(),
+//                 KeyCode::Char('q') => break,
+//                 _ => {}
+//             }
+//         }
+//     }
+// }
+
+pub fn main(ar: &str) -> Stat
+{
+    match ar {
+        "a" => {add()}
+        "c" => {commit()}
+        "p" => {pull()}
+        "P" => {push()}
+        "t" => {tag()}
+        "s" => {status()}
+        _ =>
         {
-            match key.code
-            {
-                KeyCode::Char('a') => add(),
-                KeyCode::Char('c') => commit(),
-                KeyCode::Char('p') => pull(),
-                KeyCode::Char('P') => push(),
-                KeyCode::Char('R') => restore(),
-                KeyCode::Char('t') => tag(),
-                KeyCode::Char('s') => status(),
-                KeyCode::Char('h') => history(),
-                KeyCode::Char('b') => branches(),
-                KeyCode::Char('n') => new_branch(),
-                KeyCode::Char('S') => switch(),
-                KeyCode::Char('f') => fetch(),
-                KeyCode::Char('r') => remotes(),
-                KeyCode::Char('d') => differences(),
-                KeyCode::Char('i') => init(),
-                KeyCode::Char('x') => clone(),
-                KeyCode::Char('q') => break,
-                _ => {}
-            }
+            menu();
+            Stat::Failed
         }
     }
-}
-
-pub fn main()
-{
-    execute!(
-        io::stdout(),
-        Clear(ClearType::All),
-        MoveTo(0, 0),
-    ).unwrap();
-
-    menu();
-
-    enable_raw_mode().unwrap();
-    listen();
-    disable_raw_mode().unwrap();
 }

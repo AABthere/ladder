@@ -1,4 +1,5 @@
 use std::{env, sync::LazyLock};
+use git::Stat;
 mod distro;
 mod help;
 mod pack;
@@ -64,7 +65,25 @@ fn main()
                 }
             }
         }
-        "git" => {git::main()}
+        "git" => {
+            if args.len() == 1
+            {
+                git::menu();
+            }
+            else
+            {
+                for ar in args.iter().skip(1)
+                {
+                    let s: Stat = git::main(&ar.as_str());
+
+                    match s {
+                        Stat::Failed => {println!("failed to do {ar}!");}
+
+                        Stat::Successed => {println!("{ar} successed!")}
+                    }
+                }    
+            }
+        }
         "new" =>
         {
             if args.len() == 1 {help::invalid();}
