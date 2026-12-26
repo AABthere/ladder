@@ -77,7 +77,10 @@ fn main()
                     let s: Stat = git::main(&ar.as_str());
 
                     match s {
-                        Stat::Failed => {println!("failed to do {ar}!");}
+                        Stat::Failed => {
+                            println!("failed to do {ar}!");
+                            break;
+                        }
 
                         Stat::Successed => {println!("{ar} successed!")}
                     }

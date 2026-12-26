@@ -22,6 +22,7 @@ pub fn menu()
 {
     println!("using ladder git is easy!");
     println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}");
+    println!("just write ladder git key key key key and ladder will do them one by one");
 
     key_writer("a", "add", "c", "commit");
     key_writer("p", "pull", "P", "push");
