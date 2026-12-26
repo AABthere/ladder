@@ -13,27 +13,23 @@ const GREEN: &str = "\x1b[32m";
 const CYAN: &str = "\x1b[36m";
 const RESET: &str = "\x1b[0m";
 
-fn key_writer(k: &str, f: &str, k2: &str, f2: &str)
+fn key_writer(k: &str, f: &str)
 {
-    println!("\t{CYAN}[{k}]{RESET} {GREEN}[{f}]{RESET}\t{CYAN}[{k2}]{RESET} {GREEN}[{f2}]{RESET}")
+    println!("\t{CYAN}[{k}]{RESET} {GREEN}[{f}]{RESET}")
 }
 
 pub fn menu()
 {
-    println!("using ladder git is easy!");
-    println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}");
-    println!("just write ladder git key key key key and ladder will do them one by one");
+    println!("\nusing ladder git is easy!\n");
+    println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}\n");
+    println!("just write ladder git key1 key2 key3 key4 and ladder will do them one by one\n");
 
-    key_writer("a", "add", "c", "commit");
-    key_writer("p", "pull", "P", "push");
-    key_writer("R", "restore", "t", "tag");
-    key_writer("s", "status", "h", "history");
-    key_writer("b", "branches", "n", "new branch");
-    key_writer("S", "switch", "f", "fetch");
-    key_writer("r", "remotes", "d", "differences");
-    key_writer("i", "init", "x", "clone");
-    println!("\t{CYAN}[q]{RESET} {RED}[quit]{RESET}");
-    println!("\n");
+    key_writer("a", "add");
+    key_writer("c", "commit");
+    key_writer("p", "pull");
+    key_writer("P", "push");
+    key_writer("s", "stat");
+    key_writer("t", "tag");
 }
 
 // runs a git command
@@ -103,18 +99,18 @@ pub fn add() -> Stat
     run_git(&["add", "."], "Add")
 }
 
-pub fn restore()
-{
-    let path = get_input("enter file or directory to restore:");
+// pub fn restore()
+// {
+//     let path = get_input("enter file or directory to restore:");
 
-    if path.is_empty()
-    {
-        println!("{RED}path cannot be empty!{RESET}");
-        return;
-    }
+//     if path.is_empty()
+//     {
+//         println!("{RED}path cannot be empty!{RESET}");
+//         return;
+//     }
 
-    run_git(&["restore", "--", &path], "Restore");
-}
+//     run_git(&["restore", "--", &path], "Restore");
+// }
 
 pub fn tag() -> Stat
 {
@@ -134,74 +130,74 @@ pub fn status() -> Stat
     run_git(&["status"], "Status")
 }
 
-pub fn history()
-{
-    run_git(&["log", "--oneline"], "History");
-}
+// pub fn history()
+// {
+//     run_git(&["log", "--oneline"], "History");
+// }
 
-pub fn branches()
-{
-    run_git(&["branch"], "Branches");
-}
+// pub fn branches()
+// {
+//     run_git(&["branch"], "Branches");
+// }
 
-pub fn new_branch()
-{
-    let name = get_input("enter new branch name:");
+// pub fn new_branch()
+// {
+//     let name = get_input("enter new branch name:");
 
-    if name.is_empty()
-    {
-        println!("{RED}branch name cannot be empty!{RESET}");
-        return;
-    }
+//     if name.is_empty()
+//     {
+//         println!("{RED}branch name cannot be empty!{RESET}");
+//         return;
+//     }
 
-    run_git(&["branch", &name], "Create branch");
-}
+//     run_git(&["branch", &name], "Create branch");
+// }
 
-pub fn switch()
-{
-    let name = get_input("enter branch name:");
+// pub fn switch()
+// {
+//     let name = get_input("enter branch name:");
 
-    if name.is_empty()
-    {
-        println!("{RED}branch name cannot be empty!{RESET}");
-        return;
-    }
+//     if name.is_empty()
+//     {
+//         println!("{RED}branch name cannot be empty!{RESET}");
+//         return;
+//     }
 
-    run_git(&["switch", &name], "Switch branch");
-}
+//     run_git(&["switch", &name], "Switch branch");
+// }
 
-pub fn fetch()
-{
-    run_git(&["fetch"], "Fetch");
-}
+// pub fn fetch()
+// {
+//     run_git(&["fetch"], "Fetch");
+// }
 
-pub fn remotes()
-{
-    run_git(&["remote", "-v"], "Remotes");
-}
+// pub fn remotes()
+// {
+//     run_git(&["remote", "-v"], "Remotes");
+// }
 
-pub fn differences()
-{
-    run_git(&["diff"], "Differences");
-}
+// pub fn differences()
+// {
+//     run_git(&["diff"], "Differences");
+// }
 
-pub fn init()
-{
-    run_git(&["init"], "Initialize repository");
-}
+// pub fn init()
+// {
+//     run_git(&["init"], "Initialize repository");
+// }
 
-pub fn clone()
-{
-    let url = get_input("enter repository URL:");
+// pub fn clone()
+// {
+//     let url = get_input("enter repository URL:");
 
-    if url.is_empty()
-    {
-        println!("{RED}repository URL cannot be empty!{RESET}");
-        return;
-    }
+//     if url.is_empty()
+//     {
+//         println!("{RED}repository URL cannot be empty!{RESET}");
+//         return;
+//     }
 
-    run_git(&["clone", &url], "Clone");
-}
+//     run_git(&["clone", &url], "Clone");
+// }
 
 // fn listen()
 // {
