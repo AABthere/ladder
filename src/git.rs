@@ -5,7 +5,8 @@ use std::io;
 pub enum Stat
 {
     Failed,
-    Successed
+    Successed,
+    Invalid
 }
 
 const RED: &str = "\x1b[31m";
@@ -243,8 +244,7 @@ pub fn main(ar: &str) -> Stat
         "s" => {status()}
         _ =>
         {
-            menu();
-            Stat::Failed
+            Stat::Invalid
         }
     }
 }

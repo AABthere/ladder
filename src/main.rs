@@ -72,9 +72,9 @@ fn main()
             }
             else
             {
-                for ar in args.iter().skip(1)
+                'commands: for ar in args.iter().skip(1)
                 {
-                    let s: Stat = git::main(&ar.as_str());
+                    let s: Stat = git::main(ar);
 
                     match s {
                         Stat::Failed => {
@@ -83,6 +83,30 @@ fn main()
                         }
 
                         Stat::Successed => {println!("{ar} successed!")}
+
+                        Stat::Invalid =>
+                        {
+                            for c in ar.chars(){
+                                let x = c.to_string();
+
+                                let stat: Stat = git::main(&x);
+
+                                match stat {
+                                    Stat::Failed => {
+                                        println!("failed to do {x}!");
+                                        break 'commands;
+                                    }
+
+                                    Stat::Successed => {println!("{x} successed!")}
+
+                                    Stat::Invalid => {
+                                        println!("{x} not found in git commands")
+                                        ;git::menu()
+                                        ;break 'commands;
+                                    }
+                                }
+                            }
+                        }
                     }
                 }    
             }
