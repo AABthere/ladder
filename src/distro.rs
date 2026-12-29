@@ -1,7 +1,18 @@
-
 use std::{fs, io};
 
-use crate::Distro;
+pub enum Distro {
+    Arch,
+    Debian,
+    Fedora,
+    SUSE,
+    Alpine,
+    Void,
+    Gentoo,
+    Nix,
+    Slackware,
+    Omarchy,
+    Unknown,
+}
 
 const BOLD: &str = "\x1b[1m";
 const RESET: &str = "\x1b[0m";
