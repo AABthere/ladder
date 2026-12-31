@@ -1,5 +1,5 @@
 use crate::git::{self , Stat};
-use std::env;
+use std::{env};
 use crate::{help , pack , new};
 
 pub fn run()
@@ -12,8 +12,8 @@ pub fn run()
     }
     else {
         match args[0].as_str() {
-        "help" => {help::main();}
-        "update" => 
+        "help" | "h"=> {help::main();}
+        "update" | "u"=> 
         {
             if args.len() == 1
             {
@@ -29,7 +29,7 @@ pub fn run()
                 }
             }
         }
-        "install" =>
+        "install" | "i" =>
         {
             if args.len() == 1
             {
@@ -44,7 +44,7 @@ pub fn run()
                 }
             }
         }
-        "git" => {
+        "git" | "g" => {
             if args.len() == 1
             {
                 // shows git menu so user will now how to use git commands
@@ -91,19 +91,116 @@ pub fn run()
                 }    
             }
         }
-        "new" =>
+        "new" | "n"=>
         {
             if args.len() == 1 {help::invalid();}
             else if args.len() == 2
             {
-                match args[1].as_str() {
-                    "folder" => {new::folder();}
+                match args[1].as_str() 
+                {
+                    "folder" | "f" => {new::folder();}
                     _ => {help::invalid();}
                 }    
             }
             else {help::invalid();}
         }
-        _ => {help::invalid();}
+        x => 
+        {
+            let f = x.chars().next();
+
+            match f
+            {
+                None =>
+                {
+                    help::main();
+                }
+
+                Some(c) =>
+                {
+                    let rest: Vec<char> = x.chars().skip(1).collect();
+
+                    match c.to_string().as_str() 
+                    {
+                        "n" =>
+                        {
+                            if rest.len() == 0
+                            {
+                                help::invalid();
+                            }
+                            else if rest.len() == 1 && rest[0].to_string() == "f"
+                            {
+                                new::folder();
+                            }
+                            else 
+                            {
+                                help::invalid();    
+                            }
+                        }
+                        "u" =>
+                        {
+                            if rest.len() == 0 && args.iter().skip(1).len() == 0
+                            {
+                                pack::update();
+                            }
+                            else 
+                            {
+                                for pkg in rest
+                                {
+                                    pack::update_package(&pkg.to_string());
+                                }    
+                            }
+                        }
+                        "i" =>
+                        {
+                            if rest.len() == 0
+                            {
+                                help::invalid();
+                            }
+                            else 
+                            {
+                                for pkg in rest
+                                {
+                                    pack::install(&pkg.to_string());
+                                }    
+                            }
+                        }
+                        "g" =>
+                        {
+                            if rest.len() == 0
+                            {
+                                git::menu();
+                            }
+                            else 
+                            {
+                                'commands: for arr in rest
+                                {
+                                    let ar = arr.to_string();
+                                    let s: Stat = git::main(&ar);
+
+                                    match s {
+                                        Stat::Failed => {
+                                            println!("failed to do {ar}!");
+                                            break;
+                                        }
+
+                                        Stat::Successed => {println!("{ar} successed!")}
+
+                                        Stat::Invalid =>
+                                        {
+                                            println!("{ar} not found in git  commands");
+                                            git::menu();
+                                            break 'commands;
+                                        }
+                                    }
+                                }   
+                            }
+                        }
+                    "h" => {help::main();}
+                    _ => {help::invalid();}
+                    }
+                }
+            }
+        }
     }
     }
 }

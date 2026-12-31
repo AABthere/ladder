@@ -1,5 +1,3 @@
-
-use crate::{DISTRO, Distro};
 use std::process::Command;
 
 const RED: &str = "\x1b[31m";
@@ -7,6 +5,13 @@ const CYAN: &str = "\x1b[36m";
 const BOLD: &str = "\x1b[1m";
 const RESET: &str = "\x1b[0m";
 
+use std::{sync::LazyLock};
+use crate::distro;
+use crate::distro::Distro;
+
+pub static DISTRO: LazyLock<Distro> = LazyLock::new(|| {
+    distro::detect()
+});
 
 fn ex(pr: &str, args: &[&str])
 {
@@ -36,12 +41,7 @@ pub fn install(p: &str)
 {
     match *DISTRO
     {
-        Distro::Arch =>
-        {
-            ex("sudo", &["pacman", "-S", "--needed", p]);
-        }
-
-        Distro::Omarchy =>
+        Distro::Arch | Distro::Omarchy =>
         {
             ex("sudo", &["pacman", "-S", "--needed", p]);
         }
@@ -99,12 +99,7 @@ pub fn update_package(p: &str)
 {
     match *DISTRO
     {
-        Distro::Arch =>
-        {
-            ex("sudo", &["pacman", "-S", "--needed", p]);
-        }
-
-        Distro::Omarchy =>
+        Distro::Arch | Distro::Omarchy =>
         {
             ex("sudo", &["pacman", "-S", "--needed", p]);
         }

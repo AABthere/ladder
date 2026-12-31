@@ -24,6 +24,7 @@ pub fn menu()
     println!("\nusing ladder git is easy!\n");
     println!("{CYAN}[key]{RESET} {GREEN}[action]{RESET}\n");
     println!("just write ladder git key1 key2 key3 key4 and ladder will do them one by one\n");
+    println!("you can also write them like this key1key2key3key4 and there is no diffrence between this two methods\n");
 
     key_writer("a", "add");
     key_writer("c", "commit");
@@ -31,6 +32,11 @@ pub fn menu()
     key_writer("P", "push");
     key_writer("s", "stat");
     key_writer("t", "tag");
+    key_writer("C", "clone");
+    key_writer("h", "history");
+    key_writer("i", "init");
+    key_writer("r", "restore");
+    key_writer("f", "fetch");
 }
 
 // runs a git command
@@ -100,18 +106,18 @@ pub fn add() -> Stat
     run_git(&["add", "."], "Add")
 }
 
-// pub fn restore()
-// {
-//     let path = get_input("enter file or directory to restore:");
+pub fn restore() -> Stat
+{
+    let path = get_input("enter file or directory to restore:");
 
-//     if path.is_empty()
-//     {
-//         println!("{RED}path cannot be empty!{RESET}");
-//         return;
-//     }
+    if path.is_empty()
+    {
+        println!("{RED}path cannot be empty!{RESET}");
+        return Stat::Failed;
+    }
 
-//     run_git(&["restore", "--", &path], "Restore");
-// }
+    run_git(&["restore", "--", &path], "Restore")
+}
 
 pub fn tag() -> Stat
 {
@@ -131,10 +137,10 @@ pub fn status() -> Stat
     run_git(&["status"], "Status")
 }
 
-// pub fn history()
-// {
-//     run_git(&["log", "--oneline"], "History");
-// }
+pub fn history() -> Stat
+{
+    run_git(&["log", "--oneline"], "History")
+}
 
 // pub fn branches()
 // {
@@ -167,10 +173,10 @@ pub fn status() -> Stat
 //     run_git(&["switch", &name], "Switch branch");
 // }
 
-// pub fn fetch()
-// {
-//     run_git(&["fetch"], "Fetch");
-// }
+pub fn fetch() -> Stat
+{
+    run_git(&["fetch"], "Fetch")
+}
 
 // pub fn remotes()
 // {
@@ -182,56 +188,23 @@ pub fn status() -> Stat
 //     run_git(&["diff"], "Differences");
 // }
 
-// pub fn init()
-// {
-//     run_git(&["init"], "Initialize repository");
-// }
+pub fn init() -> Stat
+{
+    run_git(&["init"], "Initialize repository")
+}
 
-// pub fn clone()
-// {
-//     let url = get_input("enter repository URL:");
+pub fn clone() -> Stat
+{
+    let url = get_input("enter repository URL:");
 
-//     if url.is_empty()
-//     {
-//         println!("{RED}repository URL cannot be empty!{RESET}");
-//         return;
-//     }
+    if url.is_empty()
+    {
+        println!("{RED}repository URL cannot be empty!{RESET}");
+        return Stat::Failed;
+    }
 
-//     run_git(&["clone", &url], "Clone");
-// }
-
-// fn listen()
-// {
-//     loop
-//     {
-//         let event = event::read().unwrap();
-
-//         if let Event::Key(key) = event
-//         {
-//             match key.code
-//             {
-//                 KeyCode::Char('a') => add(),
-//                 KeyCode::Char('c') => commit(),
-//                 KeyCode::Char('p') => pull(),
-//                 KeyCode::Char('P') => push(),
-//                 KeyCode::Char('R') => restore(),
-//                 KeyCode::Char('t') => tag(),
-//                 KeyCode::Char('s') => status(),
-//                 KeyCode::Char('h') => history(),
-//                 KeyCode::Char('b') => branches(),
-//                 KeyCode::Char('n') => new_branch(),
-//                 KeyCode::Char('S') => switch(),
-//                 KeyCode::Char('f') => fetch(),
-//                 KeyCode::Char('r') => remotes(),
-//                 KeyCode::Char('d') => differences(),
-//                 KeyCode::Char('i') => init(),
-//                 KeyCode::Char('x') => clone(),
-//                 KeyCode::Char('q') => break,
-//                 _ => {}
-//             }
-//         }
-//     }
-// }
+    run_git(&["clone", &url], "Clone")
+}
 
 pub fn main(ar: &str) -> Stat
 {
@@ -242,6 +215,11 @@ pub fn main(ar: &str) -> Stat
         "P" => {push()}
         "t" => {tag()}
         "s" => {status()}
+        "h" => {history()}
+        "C" => {clone()}
+        "i" => {init()}
+        "r" => {restore()}
+        "f" => {fetch()}
         _ =>
         {
             Stat::Invalid
