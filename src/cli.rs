@@ -1,6 +1,6 @@
 use crate::git::{self , Stat};
 use std::{env};
-use crate::{help , pack , new};
+use crate::{help , pack , new , fun , alias};
 
 pub fn run()
 {
@@ -12,6 +12,25 @@ pub fn run()
     }
     else {
         match args[0].as_str() {
+        "alias" => 
+        {
+            if args.len() == 2
+            {
+                alias::main(&args[1]);
+            }
+            else 
+            {
+                help::invalid();    
+            }
+        }
+        "earth" =>
+        {
+            fun::earth()
+        }
+        "parrot" =>
+        {
+            fun::parrot()
+        }
         "help" | "h"=> {help::main();}
         "update" | "u"=> 
         {
