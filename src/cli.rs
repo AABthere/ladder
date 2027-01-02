@@ -163,10 +163,14 @@ pub fn run()
                             }
                             else 
                             {
+                                let mut p = String::new();
+
                                 for pkg in rest
                                 {
-                                    pack::update_package(&pkg.to_string());
-                                }    
+                                    p.push_str(&pkg.to_string());
+                                }
+
+                                pack::update_package(&p);
                             }
                         }
                         "i" =>
@@ -177,10 +181,14 @@ pub fn run()
                             }
                             else 
                             {
+                                let mut p = String::new();
+
                                 for pkg in rest
                                 {
-                                    pack::install(&pkg.to_string());
+                                    p.push_str(&pkg.to_string());
                                 }    
+
+                                pack::install(&p);
                             }
                         }
                         "g" =>
